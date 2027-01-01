@@ -1,0 +1,10 @@
+focus_tree = {
+	id = sample_tree
+	focus = {
+		id = SAM_first_focus
+		prerequisite = { focus = focus_of_a_different_mod }
+		x = 0
+		y = 0
+		cost = 10
+	}
+}

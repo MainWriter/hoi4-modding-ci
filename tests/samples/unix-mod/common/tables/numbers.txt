@@ -1,0 +1,2 @@
+1;2;3  
+} this file is not script

@@ -1,0 +1,11 @@
+add_namespace = sample
+
+country_event = {
+	id = sample.1
+	title = sample.1.t
+	desc = sample.1.d
+	is_triggered_only = yes
+	option = {
+		name = sample.1.a
+	}
+}
