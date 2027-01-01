@@ -1,0 +1,33 @@
+name: Incorrect finding
+description: The linter shows a finding for a correct file, or the formatter changes a file incorrectly.
+title: "Incorrect finding: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of the checks
+      description: The version in your workflow file, or the output of `hoi4ci --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: The script or the text
+      description: The smallest piece that shows the problem. Also give the path of the file in the mod.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The output of the check
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: The result that you think is correct
+    validations:
+      required: true
