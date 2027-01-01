@@ -1,0 +1,6 @@
+ideas = {
+country = {
+BAD_idea = {
+picture =
+}
+}

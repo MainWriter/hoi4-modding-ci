@@ -1,0 +1,19 @@
+focus_tree = {
+	id = bad_tree
+	focus = {
+		icon = GFX_sample_icon
+		x = 0
+		y = 0
+	}
+	focus = {
+		id = BAD_first_focus
+		x = 1
+		y = 0
+	}
+	focus = {
+		id = BAD_first_focus
+		prerequisite = { focus = BAD_missing_focus }
+		x = 2
+		y = 0
+	}
+}

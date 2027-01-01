@@ -1,0 +1,13 @@
+country_event = {
+	id = bad.1
+	title = bad.1.t
+}
+
+country_event = {
+	id = bad.1
+	title = bad.1.t
+}
+
+country_event = {
+	id = bad_event_two
+}

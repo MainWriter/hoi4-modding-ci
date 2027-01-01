@@ -1,0 +1,8 @@
+﻿l_english:
+ SAM_first_focus: "First focus"
+ SAM_first_focus_desc: "The first focus of the sample mod."
+ SAM_second_focus: "Second focus"
+ SAM_second_focus_desc: "The second focus of the sample mod."
+ sample.1.t: "A sample event"
+ sample.1.d: "This event shows that the checks work."
+ sample.1.a: "OK"

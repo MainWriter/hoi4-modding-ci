@@ -1,0 +1,119 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.14"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Python ${{ matrix.python }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Install the package
+        run: python -m pip install .
+
+      - name: Run the installed command
+        run: hoi4ci lint --root tests/samples/good-mod
+
+  action:
+    name: Action on the sample mods (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint the sample mod
+        uses: ./
+        with:
+          command: lint
+          root: tests/samples/good-mod
+
+      - name: Do the format check of the sample mod
+        uses: ./
+        with:
+          command: format
+          root: tests/samples/good-mod
+
+      - name: Lint the sample mod with a settings file
+        uses: ./
+        with:
+          command: lint
+          root: tests/samples/unix-mod
+
+      - name: Do the format check of the sample mod with a settings file
+        uses: ./
+        with:
+          command: format
+          root: tests/samples/unix-mod
+
+      - name: Lint the sample mod with defects
+        id: lint-defects
+        continue-on-error: true
+        uses: ./
+        with:
+          command: lint
+          root: tests/samples/bad-mod
+
+      - name: Do the format check of the sample mod with defects
+        id: format-defects
+        continue-on-error: true
+        uses: ./
+        with:
+          command: format
+          root: tests/samples/bad-mod
+
+      - name: Make sure that the two checks found the defects
+        shell: bash
+        env:
+          LINT: ${{ steps.lint-defects.outcome }}
+          FORMAT: ${{ steps.format-defects.outcome }}
+        run: |
+          echo "lint: $LINT, format: $FORMAT"
+          test "$LINT" = "failure"
+          test "$FORMAT" = "failure"
+
+      - name: Lint the sample mod with defects in report-only mode
+        uses: ./
+        with:
+          command: lint
+          root: tests/samples/bad-mod
+          report-only: true
+
+      - name: Do the format check of the sample mod with defects in report-only mode
+        uses: ./
+        with:
+          command: format
+          root: tests/samples/bad-mod
+          report-only: true

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hoi4ci"
+dynamic = ["version"]
+description = "Linter and formatter for the files of a Hearts of Iron IV mod"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/MainWriter/hoi4-modding-ci"
+
+[project.scripts]
+hoi4ci = "hoi4ci.cli:main"
+
+[tool.setuptools]
+packages = ["hoi4ci"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hoi4ci.__version__" }

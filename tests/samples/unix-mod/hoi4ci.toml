@@ -1,0 +1,11 @@
+# This mod uses Unix line ends and no space before a text key.
+[files]
+folders = ["common", "localisation"]
+exclude = ["common/tables/"]
+
+[format]
+line_end = "lf"
+text_indent = 0
+
+[lint.rules]
+focus-unknown = "off"

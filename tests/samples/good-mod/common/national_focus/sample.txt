@@ -1,0 +1,28 @@
+focus_tree = {
+	id = sample_tree
+	country = {
+		factor = 0
+	}
+	focus = {
+		id = SAM_first_focus
+		icon = GFX_sample_icon
+		x = 0
+		y = 0
+		cost = 10
+		completion_reward = {
+			country_event = { id = sample.1 }
+		}
+	}
+	focus = {
+		id = SAM_second_focus
+		icon = GFX_sample_icon
+		prerequisite = { focus = SAM_first_focus }
+		relative_position_id = SAM_first_focus
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+}

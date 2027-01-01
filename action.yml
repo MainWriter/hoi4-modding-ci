@@ -1,0 +1,55 @@
+name: HoI4 mod checks
+description: Lint or format check for the files of a Hearts of Iron IV mod
+author: MainWriter
+
+branding:
+  icon: check-circle
+  color: gray-dark
+
+inputs:
+  command:
+    description: "The check to do: lint or format."
+    required: true
+  root:
+    description: The folder of the mod in the repository.
+    required: false
+    default: "."
+  report-only:
+    description: If true, the step shows the findings and does not fail.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Run the check
+      shell: bash
+      # The inputs go through the environment. Thus text in an input cannot become a command.
+      env:
+        HOI4CI_COMMAND: ${{ inputs.command }}
+        HOI4CI_ROOT: ${{ inputs.root }}
+        HOI4CI_REPORT_ONLY: ${{ inputs.report-only }}
+        PYTHONPATH: ${{ github.action_path }}
+        PYTHONDONTWRITEBYTECODE: "1"
+      run: |
+        case "$HOI4CI_COMMAND" in
+          lint|format) ;;
+          *) echo "::error::The input 'command' must be lint or format."; exit 2 ;;
+        esac
+        case "$HOI4CI_REPORT_ONLY" in
+          true) set -- --report-only ;;
+          false) set -- ;;
+          *) echo "::error::The input 'report-only' must be true or false."; exit 2 ;;
+        esac
+        python=""
+        for candidate in python3 python; do
+          if "$candidate" -c "import sys; sys.exit(sys.version_info < (3, 11))" 2>/dev/null; then
+            python="$candidate"
+            break
+          fi
+        done
+        if [ -z "$python" ]; then
+          echo "::error::The checks need Python 3.11 or later. Add a step with actions/setup-python before this step."
+          exit 2
+        fi
+        "$python" -m hoi4ci "$HOI4CI_COMMAND" --root "$HOI4CI_ROOT" "$@"
