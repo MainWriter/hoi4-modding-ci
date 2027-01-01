@@ -1,0 +1,2 @@
+# Git must not change the line ends in a file. The sample mods in tests/samples need their exact bytes.
+* -text
